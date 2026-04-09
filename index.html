@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Prasanth Kusalavan – IT Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy:   #0A0F1E;
+    --navy2:  #0F172A;
+    --card:   #111827;
+    --teal:   #00C9A7;
+    --teal2:  #00A8C8;
+    --text:   #E2E8F0;
+    --muted:  #94A3B8;
+    --border: rgba(0,201,167,0.15);
+    --glow:   rgba(0,201,167,0.08);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--navy); color: var(--text); font-family: 'Outfit', sans-serif; font-weight: 300; line-height: 1.7; overflow-x: hidden; }
+  body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E"); pointer-events: none; z-index: 0; opacity: 0.4; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 4rem; background: rgba(10,15,30,0.88); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+  .nav-left { display: flex; align-items: center; gap: 2.5rem; }
+  .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; color: var(--teal); letter-spacing: 0.05em; }
+  .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+  .nav-links a { font-family: 'DM Mono', monospace; font-size: 0.76rem; color: var(--muted); text-decoration: none; letter-spacing: 0.08em; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--teal); }
+  .nav-right { display: flex; align-items: center; gap: 1rem; }
+
+  /* Lang toggle */
+  .lang-toggle { display: flex; align-items: center; background: var(--card); border: 1px solid var(--border); border-radius: 100px; padding: 3px; gap: 2px; }
+  .lang-btn { font-family: 'DM Mono', monospace; font-size: 0.7rem; padding: 0.25rem 0.7rem; border-radius: 100px; border: none; cursor: pointer; letter-spacing: 0.08em; transition: background 0.2s, color 0.2s; background: transparent; color: var(--muted); }
+  .lang-btn.active { background: var(--teal); color: var(--navy); font-weight: 600; }
+  .nav-cta { font-family: 'DM Mono', monospace; font-size: 0.76rem; color: var(--teal); border: 1px solid var(--teal); padding: 0.4rem 1.1rem; border-radius: 4px; text-decoration: none; letter-spacing: 0.06em; transition: background 0.2s, color 0.2s; }
+  .nav-cta:hover { background: var(--teal); color: var(--navy); }
+
+  /* HERO */
+  #hero { min-height: 100vh; display: flex; align-items: center; padding: 8rem 4rem 4rem; position: relative; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse 80% 60% at 70% 50%, rgba(0,201,167,0.07) 0%, transparent 70%), radial-gradient(ellipse 50% 80% at 10% 80%, rgba(59,130,246,0.07) 0%, transparent 60%); }
+  .hero-bg::after { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(0,201,167,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0,201,167,0.04) 1px, transparent 1px); background-size: 60px 60px; }
+  .hero-content { position: relative; z-index: 1; max-width: 680px; }
+  .hero-tag { display: inline-flex; align-items: center; gap: 0.5rem; font-family: 'DM Mono', monospace; font-size: 0.74rem; color: var(--teal); letter-spacing: 0.12em; border: 1px solid var(--border); padding: 0.3rem 0.9rem; border-radius: 100px; margin-bottom: 1.8rem; animation: fadeUp 0.6s ease both; }
+  .hero-tag::before { content: ''; width: 6px; height: 6px; background: var(--teal); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.8)} }
+  h1 { font-family: 'Syne', sans-serif; font-size: clamp(3rem, 7vw, 5.2rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; animation: fadeUp 0.7s 0.1s ease both; }
+  h1 span { color: var(--teal); }
+  .hero-sub { font-size: 1.1rem; color: var(--muted); max-width: 500px; margin: 1.4rem 0 2.4rem; animation: fadeUp 0.7s 0.2s ease both; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp 0.7s 0.3s ease both; }
+  .btn-primary { background: var(--teal); color: var(--navy); font-family: 'DM Mono', monospace; font-size: 0.82rem; font-weight: 500; padding: 0.85rem 2rem; border-radius: 6px; text-decoration: none; letter-spacing: 0.06em; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 0 30px rgba(0,201,167,0.25); display: inline-block; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 40px rgba(0,201,167,0.4); }
+  .btn-ghost { border: 1px solid var(--border); color: var(--text); font-family: 'DM Mono', monospace; font-size: 0.82rem; padding: 0.85rem 2rem; border-radius: 6px; text-decoration: none; letter-spacing: 0.06em; transition: border-color 0.2s, color 0.2s; }
+  .btn-ghost:hover { border-color: var(--teal); color: var(--teal); }
+  .hero-stats { position: absolute; right: 4rem; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 1rem; animation: fadeLeft 0.8s 0.4s ease both; z-index: 1; }
+  .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.2rem 1.8rem; text-align: center; min-width: 148px; }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: var(--teal); display: block; }
+  .stat-label { font-size: 0.73rem; color: var(--muted); letter-spacing: 0.05em; }
+
+  /* SECTIONS */
+  section { padding: 6rem 4rem; position: relative; }
+  .section-tag { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--teal); letter-spacing: 0.14em; display: block; margin-bottom: 0.6rem; }
+  h2 { font-family: 'Syne', sans-serif; font-size: clamp(1.9rem, 4vw, 2.7rem); font-weight: 700; margin-bottom: 0.5rem; letter-spacing: -0.01em; }
+  .section-desc { color: var(--muted); max-width: 520px; margin-bottom: 3.5rem; }
+
+  /* ABOUT */
+  #about { background: var(--navy2); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .about-img-wrap { position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 4/5; }
+  .about-img-wrap img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.8) contrast(1.1); transition: transform 0.5s ease; }
+  .about-img-wrap:hover img { transform: scale(1.03); }
+  .about-img-wrap::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(0,201,167,0.12) 0%, transparent 60%); pointer-events: none; }
+  .about-img-border { position: absolute; inset: -1px; border-radius: 17px; border: 1px solid var(--border); pointer-events: none; z-index: 2; }
+  .about-text p { color: var(--muted); margin-bottom: 1rem; font-size: 0.97rem; }
+  .about-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.8rem; }
+  .pill { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--teal); border: 1px solid var(--border); padding: 0.3rem 0.85rem; border-radius: 100px; letter-spacing: 0.06em; background: var(--glow); }
+
+  /* EXPERIENCE */
+  #experience { background: var(--navy); }
+  .exp-list { display: flex; flex-direction: column; gap: 1.4rem; }
+  .exp-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 2rem 2.5rem; display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: start; transition: border-color 0.3s, box-shadow 0.3s; position: relative; overflow: hidden; }
+  .exp-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(to bottom, var(--teal), var(--teal2)); opacity: 0; transition: opacity 0.3s; }
+  .exp-card:hover { border-color: rgba(0,201,167,0.4); box-shadow: 0 0 40px rgba(0,201,167,0.06); }
+  .exp-card:hover::before { opacity: 1; }
+  .exp-role { font-family: 'Syne', sans-serif; font-size: 1.08rem; font-weight: 700; margin-bottom: 0.2rem; }
+  .exp-company { color: var(--teal); font-size: 0.88rem; margin-bottom: 0.8rem; font-weight: 500; }
+  .exp-date { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--muted); letter-spacing: 0.08em; white-space: nowrap; background: var(--glow); border: 1px solid var(--border); padding: 0.3rem 0.8rem; border-radius: 100px; }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li { font-size: 0.88rem; color: var(--muted); padding: 0.25rem 0 0.25rem 1.2rem; position: relative; }
+  .exp-bullets li::before { content: '→'; position: absolute; left: 0; color: var(--teal); font-size: 0.75rem; }
+  .exp-highlight { display: inline-block; background: rgba(0,201,167,0.1); color: var(--teal); font-family: 'DM Mono', monospace; font-size: 0.72rem; padding: 0.2rem 0.6rem; border-radius: 4px; margin-top: 0.8rem; }
+
+  /* PROJECTS */
+  #projects { background: var(--navy2); }
+  .project-featured { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; }
+  .project-visual { position: relative; min-height: 340px; background: linear-gradient(135deg, #0a1628 0%, #0f2a1a 50%, #001a12 100%); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 1.5rem; padding: 2.5rem; }
+  .project-visual::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(0,201,167,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(0,201,167,0.06) 1px, transparent 1px); background-size: 30px 30px; }
+  .proj-badge { position: absolute; top: 1.2rem; left: 1.2rem; font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--teal); border: 1px solid var(--teal); padding: 0.2rem 0.6rem; border-radius: 100px; letter-spacing: 0.1em; background: rgba(0,201,167,0.08); }
+  .proj-tech-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; position: relative; z-index: 1; }
+  .proj-tech { font-family: 'DM Mono', monospace; font-size: 0.65rem; background: rgba(0,201,167,0.12); color: var(--teal); border: 1px solid rgba(0,201,167,0.25); padding: 0.25rem 0.6rem; border-radius: 4px; }
+  .proj-icon-big { font-size: 3.5rem; position: relative; z-index: 1; }
+  .project-info { padding: 2.5rem; display: flex; flex-direction: column; justify-content: center; }
+  .proj-label { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--teal); letter-spacing: 0.12em; margin-bottom: 0.6rem; }
+  .proj-title { font-family: 'Syne', sans-serif; font-size: 1.25rem; font-weight: 800; margin-bottom: 0.8rem; line-height: 1.2; }
+  .proj-desc { font-size: 0.88rem; color: var(--muted); margin-bottom: 1.4rem; line-height: 1.7; }
+  .proj-modules { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-bottom: 1.4rem; }
+  .proj-module { background: var(--navy2); border: 1px solid var(--border); border-radius: 8px; padding: 0.7rem 0.9rem; }
+  .proj-module-title { font-size: 0.75rem; font-weight: 600; margin-bottom: 0.15rem; }
+  .proj-module-sub { font-size: 0.68rem; color: var(--muted); font-family: 'DM Mono', monospace; }
+  .proj-stats { display: flex; gap: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border); flex-wrap: wrap; }
+  .proj-stat-num { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 800; color: var(--teal); display: block; }
+  .proj-stat-label { font-size: 0.7rem; color: var(--muted); font-family: 'DM Mono', monospace; letter-spacing: 0.05em; }
+
+  /* SKILLS */
+  #skills { background: var(--navy); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 1.2rem; }
+  .skill-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem 1.8rem; transition: transform 0.2s, border-color 0.3s; }
+  .skill-card:hover { transform: translateY(-3px); border-color: rgba(0,201,167,0.35); }
+  .skill-icon { font-size: 1.4rem; margin-bottom: 0.8rem; display: block; }
+  .skill-cat { font-family: 'Syne', sans-serif; font-size: 0.88rem; font-weight: 700; margin-bottom: 0.6rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .skill-tag { font-family: 'DM Mono', monospace; font-size: 0.67rem; color: var(--muted); border: 1px solid rgba(148,163,184,0.15); padding: 0.2rem 0.55rem; border-radius: 4px; letter-spacing: 0.04em; }
+
+  /* EDUCATION */
+  #education { background: var(--navy); }
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .edu-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.8rem 2rem; transition: border-color 0.3s; }
+  .edu-card:hover { border-color: rgba(0,201,167,0.35); }
+  .edu-year { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--teal); letter-spacing: 0.1em; margin-bottom: 0.6rem; display: block; }
+  .edu-degree { font-family: 'Syne', sans-serif; font-size: 0.92rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .edu-school { color: var(--muted); font-size: 0.84rem; }
+  .cert-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 1.2rem; }
+  .cert-card { background: linear-gradient(135deg, var(--card) 0%, rgba(0,201,167,0.05) 100%); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; display: flex; align-items: flex-start; gap: 1rem; transition: border-color 0.3s; }
+  .cert-card:hover { border-color: rgba(0,201,167,0.4); }
+  .cert-icon { font-size: 1.8rem; flex-shrink: 0; }
+  .cert-name { font-weight: 600; font-size: 0.88rem; margin-bottom: 0.2rem; }
+  .cert-issuer { font-size: 0.78rem; color: var(--teal); }
+
+  /* BANNER */
+  .photo-banner { height: 340px; overflow: hidden; position: relative; }
+  .photo-banner img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.6) contrast(1.2) brightness(0.5); }
+  .photo-banner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, var(--navy) 0%, transparent 30%, transparent 70%, var(--navy) 100%), linear-gradient(to bottom, var(--navy) 0%, transparent 20%, transparent 80%, var(--navy) 100%); }
+  .banner-quote { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; text-align: center; flex-direction: column; }
+  .banner-quote blockquote { font-family: 'Syne', sans-serif; font-size: clamp(1.1rem, 2.5vw, 1.8rem); font-weight: 700; max-width: 680px; line-height: 1.3; }
+  .banner-quote cite { font-family: 'DM Mono', monospace; font-size: 0.74rem; color: var(--teal); margin-top: 1rem; display: block; letter-spacing: 0.1em; }
+
+  /* CONTACT */
+  #contact { background: var(--navy2); text-align: center; }
+  .contact-cards { display: flex; justify-content: center; flex-wrap: wrap; gap: 1.2rem; margin-top: 2.5rem; }
+  .contact-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.2rem 2rem; display: flex; align-items: center; gap: 0.8rem; text-decoration: none; color: var(--text); transition: border-color 0.3s, transform 0.2s; }
+  .contact-card:hover { border-color: rgba(0,201,167,0.4); transform: translateY(-2px); }
+  .contact-card .ico { font-size: 1.3rem; }
+  .contact-label { font-size: 0.7rem; color: var(--muted); display: block; margin-bottom: 0.1rem; font-family: 'DM Mono', monospace; letter-spacing: 0.06em; }
+  .contact-val { font-size: 0.9rem; font-weight: 500; }
+
+  /* FOOTER */
+  footer { text-align: center; padding: 2rem 4rem; border-top: 1px solid var(--border); font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--muted); letter-spacing: 0.06em; background: var(--navy); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeLeft { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: translateX(0); } }
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* LANGUAGE SYSTEM */
+  [data-fr] { display: none !important; }
+  body.fr [data-en] { display: none !important; }
+  body.fr [data-fr] { display: revert !important; }
+
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--navy); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    #hero { padding: 6rem 1.5rem 3rem; flex-direction: column; }
+    .hero-stats { position: static; transform: none; flex-direction: row; flex-wrap: wrap; margin-top: 2.5rem; }
+    .about-grid, .edu-grid, .cert-grid { grid-template-columns: 1fr; }
+    .about-img-wrap { max-height: 280px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-left">
+    <div class="nav-logo">PK.</div>
+    <ul class="nav-links">
+      <li><a href="#about" data-en>About</a><a href="#about" data-fr>À propos</a></li>
+      <li><a href="#experience" data-en>Experience</a><a href="#experience" data-fr>Expérience</a></li>
+      <li><a href="#projects" data-en>Projects</a><a href="#projects" data-fr>Projets</a></li>
+      <li><a href="#skills" data-en>Skills</a><a href="#skills" data-fr>Compétences</a></li>
+      <li><a href="#education" data-en>Education</a><a href="#education" data-fr>Formation</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+  <div class="nav-right">
+    <div class="lang-toggle">
+      <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" id="btn-fr" onclick="setLang('fr')">FR</button>
+    </div>
+    <a href="mailto:prasanthjathu14@gmail.com" class="nav-cta" data-en>Hire Me</a>
+    <a href="mailto:prasanthjathu14@gmail.com" class="nav-cta" data-fr>Me contacter</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-tag" data-en>Available for opportunities</div>
+    <div class="hero-tag" data-fr>Disponible pour de nouvelles missions</div>
+    <h1>Prasanth<br/><span>Kusalavan</span></h1>
+    <p class="hero-sub" data-en>IT Specialist in Systems, Networks, Support &amp; Cybersecurity — protecting infrastructures and keeping businesses running.</p>
+    <p class="hero-sub" data-fr>Spécialiste IT en Systèmes, Réseaux, Support &amp; Cybersécurité — sécuriser les infrastructures et assurer la continuité des services.</p>
+    <div class="hero-btns">
+      <a href="#experience" class="btn-primary" data-en>View My Work</a>
+      <a href="#experience" class="btn-primary" data-fr>Voir mon parcours</a>
+      <a href="#contact" class="btn-ghost" data-en>Get in Touch</a>
+      <a href="#contact" class="btn-ghost" data-fr>Me contacter</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-card">
+      <span class="stat-num">5+</span>
+      <span class="stat-label" data-en>Years Exp.</span>
+      <span class="stat-label" data-fr>Ans d'expérience</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num">60%</span>
+      <span class="stat-label" data-en>Incidents Reduced</span>
+      <span class="stat-label" data-fr>Incidents réduits</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num">3</span>
+      <span class="stat-label" data-en>Certifications</span>
+      <span class="stat-label" data-fr>Certifications</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-wrap reveal">
+      <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=80&fit=crop" alt="Server room infrastructure" loading="lazy"/>
+      <div class="about-img-border"></div>
+    </div>
+    <div class="about-text reveal">
+      <span class="section-tag" data-en>// about me</span>
+      <span class="section-tag" data-fr>// à propos</span>
+      <h2 data-en>Building Secure,<br/>Resilient Infrastructure</h2>
+      <h2 data-fr>Des infrastructures<br/>sécurisées et résilientes</h2>
+      <p data-en>Based in Mulhouse, France, I am an IT Specialist with 5+ years of experience spanning system administration, network engineering, cloud infrastructure, and cybersecurity.</p>
+      <p data-fr>Basé à Mulhouse, je suis un Spécialiste IT avec plus de 5 ans d'expérience couvrant l'administration système, les réseaux, le cloud et la cybersécurité.</p>
+      <p data-en>From managing large-scale Windows Server environments at LISI Aerospace to deploying Microsoft 365 and leading Log4j remediation campaigns, I thrive where complexity meets critical uptime requirements.</p>
+      <p data-fr>De la gestion d'environnements Windows Server chez LISI Aerospace au déploiement de Microsoft 365 et à la remédiation Log4j, j'excelle là où la complexité rencontre les exigences de disponibilité critique.</p>
+      <p data-en>Currently on assignment at Stellantis through Stefanini Group, delivering enterprise-level IT support with a focus on SLA compliance and operational excellence.</p>
+      <p data-fr>Actuellement en mission chez Stellantis via Stefanini Group, j'assure un support IT de niveau enterprise avec un focus sur le respect des SLA et l'excellence opérationnelle.</p>
+      <div class="about-pills">
+        <span class="pill">Windows Server</span><span class="pill">Azure / M365</span><span class="pill">VMware</span>
+        <span class="pill">Cybersecurity</span><span class="pill">SCCM</span><span class="pill">PowerShell</span>
+        <span class="pill">CEH Certified</span><span class="pill">Mulhouse, FR</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <span class="section-tag" data-en>// professional experience</span>
+  <span class="section-tag" data-fr>// expérience professionnelle</span>
+  <h2 data-en>Where I've Worked</h2>
+  <h2 data-fr>Mon Parcours</h2>
+  <p class="section-desc" data-en>5+ years of hands-on enterprise IT across aerospace, automotive, and retail sectors.</p>
+  <p class="section-desc" data-fr>Plus de 5 ans d'IT enterprise dans les secteurs aéronautique, automobile et retail.</p>
+  <div class="exp-list">
+
+    <div class="exp-card reveal">
+      <div>
+        <div class="exp-role" data-en>IT Support Engineer</div>
+        <div class="exp-role" data-fr>Ingénieur Support Informatique</div>
+        <div class="exp-company">Stefanini Group — Stellantis &nbsp;|&nbsp; Mulhouse, France</div>
+        <ul class="exp-bullets" data-en>
+          <li>Diagnose and resolve hardware, OS, network and application incidents within defined SLAs</li>
+          <li>Install, configure and update workstations, peripherals, OS and business-critical software</li>
+          <li>Maintain and optimise technical documentation, SOPs and user knowledge bases</li>
+        </ul>
+        <ul class="exp-bullets" data-fr>
+          <li>Diagnostic, analyse et résolution des incidents matériels, OS, réseaux et applicatifs dans le respect des SLA</li>
+          <li>Installation, configuration et mise à jour des postes de travail, périphériques et logiciels métiers</li>
+          <li>Rédaction et optimisation de la documentation technique, procédures et bases de connaissances</li>
+        </ul>
+        <span class="exp-highlight" data-en>🏭 Automotive Enterprise — Active Mission</span>
+        <span class="exp-highlight" data-fr>🏭 Secteur Automobile — Mission en cours</span>
+      </div>
+      <span class="exp-date" data-en>Dec 2025 – Present</span>
+      <span class="exp-date" data-fr>Déc. 2025 – En cours</span>
+    </div>
+
+    <div class="exp-card reveal">
+      <div>
+        <div class="exp-role" data-en>System &amp; Network Administrator — Cybersecurity</div>
+        <div class="exp-role" data-fr>Administrateur Système &amp; Réseaux — Cybersécurité</div>
+        <div class="exp-company">LISI Aerospace &nbsp;|&nbsp; Paris Region, France</div>
+        <ul class="exp-bullets" data-en>
+          <li>Administered Windows Server 2003–2025: AD, DNS, DHCP, GPO across multi-site infrastructure</li>
+          <li>Managed virtualisation: VMware, Hyper-V, Proxmox — NAS/SAN storage and Veeam backups</li>
+          <li>Delivered Microsoft 365 at scale: Exchange Online, SharePoint, Teams, Intune, Azure AD, MFA</li>
+          <li>LAN/Wi-Fi/VLAN/VPN administration — firewall rules, switch configuration, workstation hardening</li>
+          <li>SCCM/MECM deployments, SolarWinds &amp; PRTG monitoring, GLPI ITSM ticket management</li>
+          <li>Led Log4j remediation; USB device security via Tyrex; 50%+ increase in cybersecurity training actions</li>
+        </ul>
+        <ul class="exp-bullets" data-fr>
+          <li>Administration Windows Server 2003–2025 : AD, DNS, DHCP, GPO sur infrastructure multi-sites</li>
+          <li>Gestion de la virtualisation : VMware, Hyper-V, Proxmox — stockage NAS/SAN et sauvegardes Veeam</li>
+          <li>Déploiement Microsoft 365 : Exchange Online, SharePoint, Teams, Intune, Azure AD, MFA</li>
+          <li>Administration LAN/Wi-Fi/VLAN/VPN — règles firewall, config switches, durcissement des postes</li>
+          <li>Déploiement SCCM/MECM, supervision SolarWinds &amp; PRTG, gestion tickets GLPI</li>
+          <li>Remédiation Log4j ; sécurisation USB via Tyrex ; +50% d'actions de sensibilisation cybersécurité</li>
+        </ul>
+        <span class="exp-highlight" data-en>⬇ 60% incident reduction &nbsp;|&nbsp; ⬆ Service availability improved</span>
+        <span class="exp-highlight" data-fr>⬇ 60% de réduction des incidents &nbsp;|&nbsp; ⬆ Disponibilité des services améliorée</span>
+      </div>
+      <span class="exp-date" data-en>Oct 2022 – Sep 2025</span>
+      <span class="exp-date" data-fr>Oct. 2022 – Sept. 2025</span>
+    </div>
+
+    <div class="exp-card reveal">
+      <div>
+        <div class="exp-role" data-en>IT Technician</div>
+        <div class="exp-role" data-fr>Technicien Informatique</div>
+        <div class="exp-company">Drancy / Sandy Mobile Stores &nbsp;|&nbsp; Drancy, France</div>
+        <ul class="exp-bullets" data-en>
+          <li>Handled end-user IT requests, provided personalised assistance and resolved technical incidents</li>
+          <li>Diagnosed and repaired desktops, smartphones, printers and scanners</li>
+        </ul>
+        <ul class="exp-bullets" data-fr>
+          <li>Prise en charge des demandes utilisateurs, accompagnement personnalisé et résolution d'incidents</li>
+          <li>Diagnostic et dépannage de postes informatiques, smartphones, imprimantes et scanners</li>
+        </ul>
+        <span class="exp-highlight" data-en>🛠 Hardware &amp; End-User Support</span>
+        <span class="exp-highlight" data-fr>🛠 Support matériel &amp; utilisateurs</span>
+      </div>
+      <span class="exp-date" data-en>Jan 2017 – Dec 2019</span>
+      <span class="exp-date" data-fr>Janv. 2017 – Déc. 2019</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <span class="section-tag" data-en>// featured project</span>
+  <span class="section-tag" data-fr>// projet phare</span>
+  <h2 data-en>Master's Thesis Project</h2>
+  <h2 data-fr>Projet de Mémoire de Fin d'Études</h2>
+  <p class="section-desc" data-en>Final year research project — Master's Expert in Information Systems, Sup de Vinci (2025)</p>
+  <p class="section-desc" data-fr>Mémoire de fin d'études — Mastère Expert en Systèmes d'Information, Sup de Vinci (2025)</p>
+
+  <div class="project-featured reveal">
+    <div class="project-visual">
+      <span class="proj-badge" data-en>🎓 Master's Thesis — 2025</span>
+      <span class="proj-badge" data-fr>🎓 Mémoire de Master — 2025</span>
+      <span class="proj-icon-big">🛡️</span>
+      <div class="proj-tech-stack">
+        <span class="proj-tech">GlobalProtect VPN</span>
+        <span class="proj-tech">Palo Alto</span>
+        <span class="proj-tech">MEMCM/SCCM</span>
+        <span class="proj-tech">Log4j / CVE-2021-44228</span>
+        <span class="proj-tech">ShareGate</span>
+        <span class="proj-tech">Tyrex 2.0</span>
+        <span class="proj-tech">SolarWinds</span>
+        <span class="proj-tech">PRTG</span>
+        <span class="proj-tech">Cortex XDR</span>
+        <span class="proj-tech">Ivanti Patch</span>
+        <span class="proj-tech">SharePoint / OneDrive</span>
+        <span class="proj-tech">Windows 11 / PXE</span>
+      </div>
+    </div>
+    <div class="project-info">
+      <div class="proj-label" data-en>// LISI AEROSPACE — CONFIDENTIAL PROJECT</div>
+      <div class="proj-label" data-fr>// LISI AEROSPACE — PROJET CONFIDENTIEL</div>
+      <div class="proj-title" data-en>Secure Decommissioning of the Hamburg Site &amp; Cybersecurity Infrastructure Overhaul</div>
+      <div class="proj-title" data-fr>Décommissionnement Sécurisé du Site de Hambourg &amp; Refonte de l'Infrastructure Cybersécurité</div>
+      <p class="proj-desc" data-en>Led the full IT decommissioning of LISI Aerospace's Hamburg site: migrated all critical data to Microsoft 365 cloud (SharePoint/OneDrive via ShareGate), replaced on-premise firewalls with certificate-based GlobalProtect VPN pre-authentication, and managed the full hardware wind-down. Simultaneously deployed Log4j vulnerability detection automation via MEMCM, upgraded USB security with Tyrex 2.0, and rolled out Windows 11 fleet-wide across multiple sites.</p>
+      <p class="proj-desc" data-fr>Pilotage du décommissionnement IT complet du site de Hambourg de LISI Aerospace : migration des données critiques vers Microsoft 365 (SharePoint/OneDrive via ShareGate), remplacement des pare-feux locaux par un VPN GlobalProtect avec pré-authentification par certificat, gestion du démantèlement matériel. En parallèle : automatisation de la détection Log4j via MEMCM, mise à niveau de la sécurité USB avec Tyrex 2.0, et déploiement Windows 11 sur l'ensemble du parc.</p>
+      <div class="proj-modules">
+        <div class="proj-module">
+          <div class="proj-module-title">🔐 GlobalProtect + PKI</div>
+          <div class="proj-module-sub" data-en>Certificate-based VPN pre-auth</div>
+          <div class="proj-module-sub" data-fr>VPN pré-auth par certificat</div>
+        </div>
+        <div class="proj-module">
+          <div class="proj-module-title">🦠 Log4j Remediation</div>
+          <div class="proj-module-sub" data-en>CVE-2021-44228 — MEMCM automation</div>
+          <div class="proj-module-sub" data-fr>CVE-2021-44228 — Automatisation MEMCM</div>
+        </div>
+        <div class="proj-module">
+          <div class="proj-module-title">☁️ Cloud Migration</div>
+          <div class="proj-module-sub" data-en>SharePoint &amp; OneDrive via ShareGate</div>
+          <div class="proj-module-sub" data-fr>SharePoint &amp; OneDrive via ShareGate</div>
+        </div>
+        <div class="proj-module">
+          <div class="proj-module-title">🖥️ Windows 11 Rollout</div>
+          <div class="proj-module-sub" data-en>PXE / UI++ / MEMCM fleet deploy</div>
+          <div class="proj-module-sub" data-fr>Déploiement PXE / UI++ / MEMCM</div>
+        </div>
+      </div>
+      <div class="proj-stats">
+        <div>
+          <span class="proj-stat-num">7 235</span>
+          <span class="proj-stat-label" data-en>Log4j files detected &amp; remediated</span>
+          <span class="proj-stat-label" data-fr>Fichiers Log4j détectés &amp; remédiés</span>
+        </div>
+        <div>
+          <span class="proj-stat-num">2.0</span>
+          <span class="proj-stat-label" data-en>Tyrex version deployed &amp; tested</span>
+          <span class="proj-stat-label" data-fr>Version Tyrex déployée &amp; testée</span>
+        </div>
+        <div>
+          <span class="proj-stat-num">8 days</span>
+          <span class="proj-stat-label" data-en>Full site decommission (Paris + Hamburg)</span>
+          <span class="proj-stat-label" data-fr>Décommissionnement complet (Paris + Hambourg)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BANNER -->
+<div class="photo-banner">
+  <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=1600&q=80&fit=crop" alt="Network infrastructure" loading="lazy"/>
+  <div class="banner-quote">
+    <blockquote data-en>"Security is not a product, it's a process — and I'm here to manage it."</blockquote>
+    <blockquote data-fr>« La sécurité n'est pas un produit, c'est un processus — et je suis là pour le piloter. »</blockquote>
+    <cite>— Prasanth Kusalavan, CEH Certified</cite>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <span class="section-tag" data-en>// technical skills</span>
+  <span class="section-tag" data-fr>// compétences techniques</span>
+  <h2 data-en>My Tech Stack</h2>
+  <h2 data-fr>Mes Compétences</h2>
+  <p class="section-desc" data-en>A broad skillset covering the full IT spectrum — from infrastructure to security.</p>
+  <p class="section-desc" data-fr>Un panel complet couvrant l'ensemble du spectre IT — de l'infrastructure à la sécurité.</p>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <span class="skill-icon">🖥️</span>
+      <div class="skill-cat" data-en>Operating Systems</div>
+      <div class="skill-cat" data-fr>Systèmes d'exploitation</div>
+      <div class="skill-tags"><span class="skill-tag">Windows Server 2003–2025</span><span class="skill-tag">Windows 10/11</span></div>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-icon">☁️</span>
+      <div class="skill-cat" data-en>Cloud &amp; Identity</div>
+      <div class="skill-cat" data-fr>Cloud &amp; Identité</div>
+      <div class="skill-tags"><span class="skill-tag">Microsoft Azure</span><span class="skill-tag">Azure AD</span><span class="skill-tag">Intune</span><span class="skill-tag">Exchange Online</span><span class="skill-tag">MFA</span><span class="skill-tag">SharePoint</span><span class="skill-tag">Teams</span></div>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-icon">⚙️</span>
+      <div class="skill-cat" data-en>Virtualisation</div>
+      <div class="skill-cat" data-fr>Virtualisation</div>
+      <div class="skill-tags"><span class="skill-tag">VMware</span><span class="skill-tag">Hyper-V</span><span class="skill-tag">Proxmox</span><span class="skill-tag">NAS/SAN</span><span class="skill-tag">Veeam</span></div>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-icon">🌐</span>
+      <div class="skill-cat" data-en>Networking</div>
+      <div class="skill-cat" data-fr>Réseaux</div>
+      <div class="skill-tags"><span class="skill-tag">LAN / Wi-Fi</span><span class="skill-tag">VLAN</span><span class="skill-tag">VPN</span><span class="skill-tag">Firewalls</span><span class="skill-tag">Switches</span><span class="skill-tag">Routeurs</span></div>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-icon">🔐</span>
+      <div class="skill-cat" data-en>Cybersecurity</div>
+      <div class="skill-cat" data-fr>Cybersécurité</div>
+      <div class="skill-tags"><span class="skill-tag">Endpoint Hardening</span><span class="skill-tag">Tyrex USB</span><span class="skill-tag">Log4j Remediation</span><span class="skill-tag">CEH</span><span class="skill-tag">Antivirus</span></div>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-icon">🛠️</span>
+      <div class="skill-cat" data-en>Deployment &amp; Monitoring</div>
+      <div class="skill-cat" data-fr>Déploiement &amp; Supervision</div>
+      <div class="skill-tags"><span class="skill-tag">SCCM/MECM</span><span class="skill-tag">SolarWinds</span><span class="skill-tag">PRTG</span><span class="skill-tag">GLPI</span><span class="skill-tag">Active Directory</span></div>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-icon">💻</span>
+      <div class="skill-cat" data-en>Scripting &amp; Automation</div>
+      <div class="skill-cat" data-fr>Scripting &amp; Automatisation</div>
+      <div class="skill-tags"><span class="skill-tag">PowerShell</span><span class="skill-tag">Power Automate</span></div>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-icon">🗣️</span>
+      <div class="skill-cat" data-en>Languages</div>
+      <div class="skill-cat" data-fr>Langues</div>
+      <div class="skill-tags"><span class="skill-tag">Français — C2</span><span class="skill-tag">English — B2</span><span class="skill-tag">Tamil — Natif</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <span class="section-tag" data-en>// education &amp; certifications</span>
+  <span class="section-tag" data-fr>// formation &amp; certifications</span>
+  <h2 data-en>Academic Background</h2>
+  <h2 data-fr>Parcours Académique</h2>
+  <p class="section-desc" data-en>Solid academic foundation paired with industry-recognised certifications.</p>
+  <p class="section-desc" data-fr>Une base académique solide complétée par des certifications reconnues dans l'industrie.</p>
+  <div class="edu-grid">
+    <div class="edu-card reveal">
+      <span class="edu-year">2025</span>
+      <div class="edu-degree" data-en>Master's — Expert in Information Systems (BAC +5)</div>
+      <div class="edu-degree" data-fr>BAC +5 — Expert en Systèmes d'Information</div>
+      <div class="edu-school">Sup de Vinci &nbsp;|&nbsp; Paris, France</div>
+    </div>
+    <div class="edu-card reveal">
+      <span class="edu-year">2023</span>
+      <div class="edu-degree" data-en>Bachelor's — Secured Infrastructure Administrator (BAC +3)</div>
+      <div class="edu-degree" data-fr>BAC +3 — Administrateur Infrastructure Sécurisé (AIS)</div>
+      <div class="edu-school">Webitech &nbsp;|&nbsp; Paris, France</div>
+    </div>
+    <div class="edu-card reveal">
+      <span class="edu-year">2021</span>
+      <div class="edu-degree" data-en>HND — Systems &amp; Network Infrastructure / BTS SIO (BAC +2)</div>
+      <div class="edu-degree" data-fr>BAC +2 — BTS SIO, Solutions d'Infrastructure Systèmes et Réseaux</div>
+      <div class="edu-school">Lycée Voillaume &nbsp;|&nbsp; Aulnay-sous-Bois, France</div>
+    </div>
+  </div>
+  <div class="cert-grid">
+    <div class="cert-card reveal">
+      <span class="cert-icon">🎯</span>
+      <div>
+        <div class="cert-name">Certified Ethical Hacker (CEH)</div>
+        <div class="cert-issuer">Sup de Vinci &nbsp;|&nbsp; 2025</div>
+      </div>
+    </div>
+    <div class="cert-card reveal">
+      <span class="cert-icon">☁️</span>
+      <div>
+        <div class="cert-name">AWS Academy — Cloud Security Foundations</div>
+        <div class="cert-issuer">Sup de Vinci &nbsp;|&nbsp; 2024</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <span class="section-tag" data-en>// contact</span>
+  <span class="section-tag" data-fr>// contact</span>
+  <h2 data-en>Let's Work Together</h2>
+  <h2 data-fr>Travaillons Ensemble</h2>
+  <p class="section-desc" style="margin: 0.8rem auto 2rem;" data-en>Open to new IT roles, missions and collaborations in France and beyond.</p>
+  <p class="section-desc" style="margin: 0.8rem auto 2rem;" data-fr>Disponible pour de nouvelles missions IT, CDI ou collaborations en France et à l'international.</p>
+  <a href="mailto:prasanthjathu14@gmail.com" class="btn-primary" data-en>Send me an email</a>
+  <a href="mailto:prasanthjathu14@gmail.com" class="btn-primary" data-fr>M'envoyer un email</a>
+  <div class="contact-cards">
+    <a href="tel:+33758412176" class="contact-card">
+      <span class="ico">📞</span>
+      <div>
+        <span class="contact-label" data-en>Phone</span>
+        <span class="contact-label" data-fr>Téléphone</span>
+        <span class="contact-val">07 58 41 21 76</span>
+      </div>
+    </a>
+    <a href="mailto:prasanthjathu14@gmail.com" class="contact-card">
+      <span class="ico">✉️</span>
+      <div>
+        <span class="contact-label">Email</span>
+        <span class="contact-val">prasanthjathu14@gmail.com</span>
+      </div>
+    </a>
+    <a href="https://www.linkedin.com/in/prasanth-kusalavan-83288b197" target="_blank" class="contact-card">
+      <span class="ico">💼</span>
+      <div>
+        <span class="contact-label">LinkedIn</span>
+        <span class="contact-val">prasanth-kusalavan</span>
+      </div>
+    </a>
+    <div class="contact-card">
+      <span class="ico">📍</span>
+      <div>
+        <span class="contact-label" data-en>Location</span>
+        <span class="contact-label" data-fr>Localisation</span>
+        <span class="contact-val">Mulhouse, France (68200)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span data-en>© 2025 Prasanth Kusalavan &nbsp;·&nbsp; IT Specialist — Systems, Networks, Support &amp; Cybersecurity</span>
+  <span data-fr>© 2025 Prasanth Kusalavan &nbsp;·&nbsp; Spécialiste IT — Systèmes, Réseaux, Support &amp; Cybersécurité</span>
+</footer>
+
+<script>
+  function setLang(lang) {
+    document.body.classList.toggle('fr', lang === 'fr');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.getElementById('btn-fr').classList.toggle('active', lang === 'fr');
+    document.documentElement.lang = lang;
+    localStorage.setItem('pk_lang', lang);
+  }
+  // Restore saved language
+  if (localStorage.getItem('pk_lang') === 'fr') setLang('fr');
+
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        e.target.style.transitionDelay = (i % 4) * 0.08 + 's';
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Active nav
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    document.querySelectorAll('section[id]').forEach(s => { if (window.scrollY >= s.offsetTop - 120) cur = s.id; });
+    document.querySelectorAll('.nav-links a').forEach(a => { a.style.color = a.getAttribute('href') === '#' + cur ? 'var(--teal)' : ''; });
+  });
+</script>
+</body>
+</html>
